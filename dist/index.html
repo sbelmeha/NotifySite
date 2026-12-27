@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notify — Push alerts for the app events that matter</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header id="top">
+<nav>
+<a class="brand" href="#top"><img src="icon.png" alt="">Notify</a>
+<div class="links"><a href="#features">Features</a><a href="#sdk">Swift SDK</a><a href="#faq">FAQ</a></div>
+<a class="button dark" href="#start">Get started</a>
+</nav>
+<div class="intro">
+<div id="pitch">
+<h1>Get alerts for <em>what matters.</em></h1>
+<p>Choose which events in your app deserve a push notification.<br> Know right away when someone subscribes or a payment fails.</p>
+<div class="actions"><button id="try"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>Try the demo</button>
+<a class="button light" href="#sdk"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>View Swift SDK</a></div>
+</div>
+<div id="demo" hidden>
+<h2>Send a sample event</h2>
+<p>Choose an event to try in this browser.</p>
+<div id="choices"></div>
+<code id="snippet"></code>
+<div class="actions"><button id="send">Send event</button><button class="light" id="close">Exit demo</button></div>
+</div>
+</div>
+<div class="scene" role="group" aria-label="Illustrative Notify inbox">
+<div class="phone">
+<div class="screen">
+<div class="status">9:41<i></i><svg width="66" height="14" viewBox="0 0 66 14"><path d="M0 13V9h3v4zm5 0V7h3v6zm5 0V4h3v9zm5 0V1h3v12zM22 5q9-8 18 0l-2 2q-7-6-14 0zm3 3q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3Z"/><rect x="44" y="2" width="20" height="10" rx="2" stroke="black" fill="none"/><rect x="45.5" y="3.5" width="17" height="7" rx="1"/><path d="M65 5h1v4h-1z"/></svg></div>
+<div class="activity"><span id="screen-title">Activity</span><button id="switch" aria-controls="inbox live">Live · 128</button></div>
+<div id="inbox">
+<strong>Today</strong>
+<div id="events"></div>
+</div>
+<div id="live" hidden>
+<div class="live-card">
+<b>Orbit · Active devices</b>
+<output id="active-count" aria-live="off">128</output>
+<div id="bars" role="img" aria-label="Simulated activity in Orbit over 15 minutes"></div>
+<div class="axis"><span>15 min ago</span><span>Now</span></div>
+</div>
+<p>Simulated data · Updates every 3 seconds</p>
+</div>
+</div></div>
+<div class="notice left" role="status" id="alert"></div>
+<button class="notice right" id="spike" aria-label="View live activity for Orbit"><img src="icon.png" alt=""><span><small>now</small><b>Activity spike</b><span id="spike-count">128</span> active devices in Orbit.</span></button>
+</div>
+</header>
+<main>
+<section id="features">
+<h2>Go from alert to <em>context.</em></h2>
+<div class="columns">
+<article><span>Activity</span><h3>Find the story behind a sale.</h3>Open a purchase to see the user’s earlier events. Save a search to revisit the same project or event type.</article>
+<article><span>Channels</span><h3>Choose what gets through.</h3>Keep every signup in your inbox and let only purchases buzz your phone. Change alerts whenever you like.</article>
+<article><span>Dashboard</span><h3>See how the week went.</h3>Compare daily revenue and event counts across apps, or pick one project and see how many devices are active now.</article>
+</div>
+</section>
+<section id="start">
+<div><img width="76" src="icon.png" alt=""><h2>How to<br> <em>get started.</em></h2></div>
+<ol>
+<li><h3>Download Notify on your iPhone</h3>Sign in to set up your first project. <span>Coming soon to the App Store.</span></li>
+<li><h3>Create a project in Notify</h3>Open <strong>Settings → Projects</strong> and add your app. Copy the project’s write key before you leave the setup screen. It’s shown only once.</li>
+<li><h3>Send your first event</h3>Connect your app with <a href="#sdk">NotifyKit</a> and send a test event. Look for it in Activity on your iPhone.</li>
+<li><h3>Choose your alerts</h3>In <strong>Settings → Notifications</strong>, enable notifications on this device and turn on the channels you want to hear from.</li>
+</ol>
+</section>
+<section id="sdk">
+<div><h2>Connect with <em>Swift.</em></h2>
+<p>Add NotifyKit in Xcode. Configure it at launch with the write key and server URL from your project in Notify.</p>
+<p>Then call <code>Notify.send</code> wherever something happens. New event names appear automatically.</p>
+<a class="button dark" href="https://github.com/sbelmeha/NotifyKit#readme">NotifyKit on GitHub</a></div>
+<div class="editor"><div>Swift<button id="copy">Copy</button></div>
+<pre><code id="swift"><mark>import</mark> NotifyKit
+
+<mark>init</mark>() {
+    Notify.configure(
+        <s>"YOUR_PROJECT_WRITE_KEY"</s>,
+        baseURL: URL(string:
+            <s>"https://your-server.example"</s>)!
+    )
+}
+
+<u>// After a successful purchase</u>
+Notify.send(<s>"purchase"</s>, value: 4.99, unit: <s>"USD"</s>)</code></pre></div>
+</section>
+<section id="faq">
+<div><img src="wave.png" alt="" width="134"><h2>FAQ</h2></div>
+<div>
+<details><summary>How does Notify fit alongside analytics?</summary>Analytics can tell you how many payments failed last week. Notify can buzz your iPhone when a payment fails. Send just the events you care about and choose which ones should interrupt you. You can leave the rest in your inbox.</details>
+<details><summary>Can I try Notify without an account?</summary>Yes. Choose Explore demo on the welcome screen in the iPhone app to browse sample data. The website demo also works without an account.</details>
+<details><summary>Which apps can send events?</summary>NotifyKit supports iOS 16 and macOS 13 or later with Swift 5.9 or newer. Each project has its own write key.</details>
+<details><summary>Do I get a push for every event?</summary>Alerts start off. Enable notifications on your device and choose which channels can send pushes. Daily summaries and activity spikes have separate controls.</details>
+<details><summary>How does Live work?</summary>Enable Live Users in your sender app to count active installations. Tap Live in Notify to see the last 15 minutes for one project or all your apps.</details>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="#top"><img src="icon.png" alt="">Notify</a><a href="#features">Features</a><a href="#sdk">Swift SDK</a><a href="#faq">FAQ</a></footer>
+</body></html>
