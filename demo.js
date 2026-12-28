@@ -89,6 +89,7 @@ function showLive(active) {
   if (active) get('switch').textContent = 'Activity'
   get('screen-title').textContent = active ? 'Live' : 'Activity'
   if (!active) return
+  get('live-hint').hidden = true
   stopBanners()
   if (!reduceMotion.matches) {
     bars.forEach((bar, index) => {
