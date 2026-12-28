@@ -101,9 +101,6 @@ details[open] summary:after{content:'−'}
 details[open] summary{margin-bottom:12px}
 footer .brand{margin-right:auto}
 #demo p{margin:12px auto}
-#choices{display:flex;justify-content:center}
-#choices button{background:transparent;color:var(--ink);height:40px;box-shadow:none;padding:0 16px}
-#choices [aria-pressed=true]{background:white;color:var(--blue)}
 #snippet{display:block;margin:20px auto;overflow-wrap:anywhere}
 @media(max-width:960px){
 .scene{zoom:.79}

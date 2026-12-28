@@ -1,22 +1,24 @@
 const get = id => document.getElementById(id)
-const samples = [
-  ['💸', 'New purchase', 'Orbit', 'Pro Monthly · $4.99', 'purchase", value: 4.99, unit: "USD'],
-  ['👋', 'New signup', 'Bloom', 'Account created', 'signup'],
-  ['🚀', 'Trial started', 'Flow', '7-day free trial', 'trial_started'],
-  ['⭐', 'Review received', 'Orbit', '5 stars', 'review'],
-  ['🎉', 'Onboarding completed', 'Bloom', 'Welcome tour', 'onboarding']
+// One simulated budget, shown in the order the events happen.
+const journey = [
+  {icon:'📤', title:'Sharing attempted', name:'sharing_attempted', action:'Try sharing', story:'Someone taps Share on a budget. Sharing requires Pro.'},
+  {icon:'⭐', title:'Upgraded to Pro', name:'pro_upgraded', action:'Upgrade to Pro', story:'They upgrade to Pro to share the budget.'},
+  {icon:'✉️', title:'Budget shared', name:'budget_shared', action:'Send invite', story:'They invite someone to join the budget.'},
+  {icon:'👋', title:'Member joined', name:'budget_joined', action:'Join budget', story:'The invitee accepts and joins the budget.'}
 ]
-function row([icon,title,app,detail], time) {
-  return `<div class="row"><i>${icon}</i><div><small>${time}</small><b>${title}</b>${app} · ${detail}</div></div>`
+const created = {icon:'📒', title:'Budget created'}
+function row({icon,title}, time) {
+  return `<div class="row"><i>${icon}</i><div><small>${time}</small><b>${title}</b>Orbit · Budget #42</div></div>`
 }
-function notify([,title,app,detail]) {
-  get('alert').innerHTML = `<img src="icon.png" alt=""><div><small>now</small><b>${title}</b>${app} · ${detail}</div>`
+function notify({title}) {
+  get('alert').innerHTML = `<img src="icon.png" alt=""><div><small>now</small><b>${title}</b>Orbit · Budget #42</div>`
 }
-function reset() {
-  get('events').innerHTML = samples.map((event,i) => row(event, ['now','3m','8m','12m','17m'][i])).join('')
-  notify(samples[0])
+function renderInbox(step) {
+  const events = [created, ...journey.slice(0, step)].reverse()
+  get('events').innerHTML = events.map((event,i) => row(event, ['now','1m','2m','3m','5m'][i])).join('')
+  notify(events[0])
 }
-reset()
+renderInbox(journey.length)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const compact = matchMedia('(max-width: 759px)')
 const notices = document.querySelectorAll('.notice')
@@ -107,38 +109,35 @@ function updateSpikeAccess() {
 updateSpikeAccess()
 compact.addEventListener('change', updateSpikeAccess)
 
-let selected
-function select(index) {
-  selected = samples[index]
-  get('snippet').textContent = `Notify.send("${selected[4]}")`
-  Array.from(get('choices').children).forEach((button,i) => button.setAttribute('aria-pressed', i === index))
+let step = 0
+function showStep() {
+  const next = journey[step]
+  get('story').textContent = next ? next.story : 'Two people now share the same budget.'
+  get('snippet').textContent = next
+    ? `try await Notify.send("${next.name}")`
+    : '2 members · 1 shared budget'
+  get('send').textContent = next ? next.action : 'Replay demo'
 }
-samples.slice(0,3).forEach((event,i) => {
-  const button = document.createElement('button')
-  button.textContent = ['Purchase','Signup','Trial'][i]
-  button.onclick = () => select(i)
-  get('choices').append(button)
-})
-select(1)
 function demo(active) {
   stopBanners()
   showLive(false)
   get('pitch').hidden = active
   get('demo').hidden = !active
-  if (!active) reset()
-  get(active ? 'choices' : 'pitch').querySelector('button').focus({preventScroll:true})
+  step = 0
+  showStep()
+  renderInbox(active ? 0 : journey.length)
+  get(active ? 'send' : 'try').focus({preventScroll:true})
   get('top').scrollIntoView()
 }
 get('try').onclick = () => demo(true)
 get('close').onclick = () => demo(false)
 get('send').onclick = () => {
+  if (step === journey.length) return demo(true)
   showLive(false)
-  const list = get('events')
-  list.insertAdjacentHTML('afterbegin', row(selected, 'now'))
-  list.lastElementChild.remove()
-  notify(selected)
+  renderInbox(++step)
+  showStep()
   if (!reduceMotion.matches) {
-    list.firstElementChild.animate([{opacity:0,translate:'0 -18px'},{opacity:1,translate:'0 0'}], {duration:400})
+    get('events').firstElementChild.animate([{opacity:0,translate:'0 -18px'},{opacity:1,translate:'0 0'}], {duration:400})
     stopBanners()
     showBanner(get('alert'))
   }

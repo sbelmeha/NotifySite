@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notify — Push alerts for the app events that matter</title>
+<title>Notify — Your app, event by event</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=5684585">
-<script defer src="demo.js?v=e1df6dd"></script>
+<link rel="stylesheet" href="style.css?v=bf70acf">
+<script defer src="demo.js?v=59f8285"></script>
 <script defer src="invite.js"></script>
 </head>
 <body>
@@ -18,17 +18,16 @@
 </nav>
 <div class="intro">
 <div id="pitch">
-<h1>Get alerts for <em>what matters.</em></h1>
-<p>Choose which events in your app deserve a push notification.<br> Know right away when someone subscribes or a payment fails.</p>
+<h1>Your app, <em>event by event.</em></h1>
+<p>See which features people try and what happens next.<br> Choose the moments that deserve a push on your iPhone.</p>
 <div class="actions"><button id="try"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>Try the demo</button>
 <a class="button light" href="#sdk"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>View Swift SDK</a></div>
 </div>
 <div id="demo" hidden>
-<h2>Send a sample event</h2>
-<p>Choose an event to try in this browser.</p>
-<div id="choices"></div>
+<h2>Share a budget</h2>
+<p id="story" aria-live="polite"></p>
 <code id="snippet"></code>
-<div class="actions"><button id="send">Send event</button><button class="light" id="close">Exit demo</button></div>
+<div class="actions"><button id="send">Try sharing</button><button class="light" id="close">Exit demo</button></div>
 </div>
 </div>
 <div class="scene" role="group" aria-label="Illustrative Notify inbox">
@@ -61,9 +60,9 @@
 <section id="features">
 <h2>Go from alert to <em>context.</em></h2>
 <div class="columns">
-<article><span>Activity</span><h3>Find the story behind a sale.</h3>Open a purchase to see the user’s earlier events. Save a search to revisit the same project or event type.</article>
-<article><span>Channels</span><h3>Choose what gets through.</h3>Keep every signup in your inbox and let only purchases buzz your phone. Change alerts whenever you like.</article>
-<article><span>Dashboard</span><h3>See how the week went.</h3>Compare daily revenue and event counts across apps, or pick one project and see how many devices are active now.</article>
+<article><span>Activity</span><h3>What led to the invite?</h3>Someone tries to share a budget, upgrades to Pro, then sends an invite. Open the sharing event to see their earlier steps.</article>
+<article><span>Channels</span><h3>Did anyone join?</h3>Keep each invitation in your inbox. Get a push when someone joins the budget.</article>
+<article><span>Dashboard</span><h3>Is the feature catching on?</h3>Compare daily event counts after a release. Open Live to see how many devices are active in your app right now.</article>
 </div>
 </section>
 <section id="start">
@@ -90,7 +89,7 @@
 <section id="sdk">
 <div><h2>Connect with <em>Swift.</em></h2>
 <p>Add NotifyKit in Xcode. Configure it at launch with the write key and server URL from your project in Notify.</p>
-<p>Then call <code>Notify.send</code> wherever something happens. New event names appear automatically.</p>
+<p>Call <code>Notify.send</code> when someone joins a budget, finishes a workout, or publishes a project. You choose the event names.</p>
 <a class="button dark" href="https://github.com/sbelmeha/NotifyKit#readme">NotifyKit on GitHub</a></div>
 <div class="editor"><div>Swift<button id="copy">Copy</button></div>
 <pre><code id="swift"><mark>import</mark> NotifyKit
@@ -103,13 +102,19 @@
     )
 }
 
-<u>// After a successful purchase</u>
-Notify.send(<s>"purchase"</s>, value: 4.99, unit: <s>"USD"</s>)</code></pre></div>
+<u>// After a member joins</u>
+<mark>func</mark> memberJoined(budgetID: String) <mark>async throws</mark> {
+    <mark>try await</mark> Notify.send(
+        <s>"budget_joined"</s>,
+        title: <s>"Member joined"</s>,
+        properties: [<s>"budget_id"</s>: .string(budgetID)]
+    )
+}</code></pre></div>
 </section>
 <section id="faq">
 <div><img src="wave.png" alt="" width="134"><h2>FAQ</h2></div>
 <div>
-<details><summary>How does Notify fit alongside analytics?</summary>Analytics can tell you how many payments failed last week. Notify can buzz your iPhone when a payment fails. Send just the events you care about and choose which ones should interrupt you. You can leave the rest in your inbox.</details>
+<details><summary>How does Notify fit alongside analytics?</summary>Analytics can tell you how often people open the sharing screen. Notify can alert you the moment someone accepts an invitation. Send the events that matter to your app and choose which ones trigger a push.</details>
 <details><summary>Can I try Notify without an account?</summary>Yes. Choose Explore demo on the welcome screen in the iPhone app to browse sample data. The website demo also works without an account.</details>
 <details><summary>Which apps can send events?</summary>NotifyKit supports iOS 16 and macOS 13 or later with Swift 5.9 or newer. Each project has its own write key.</details>
 <details><summary>Do I get a push for every event?</summary>Alerts start off. Enable notifications on your device and choose which channels can send pushes. Daily summaries and activity spikes have separate controls.</details>
