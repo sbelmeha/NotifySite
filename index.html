@@ -7,13 +7,14 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="demo.js"></script>
+<script defer src="invite.js"></script>
 </head>
 <body>
 <header id="top">
 <nav>
 <a class="brand" href="#top"><img src="icon.png" alt="">Notify</a>
 <div class="links"><a href="#features">Features</a><a href="#sdk">Swift SDK</a><a href="#faq">FAQ</a></div>
-<a class="button dark" href="#start">Get started</a>
+<a class="button dark" href="#start">Request an invite</a>
 </nav>
 <div class="intro">
 <div id="pitch">
@@ -63,9 +64,21 @@
 </div>
 </section>
 <section id="start">
-<div><img width="76" src="icon.png" alt=""><h2>How to<br> <em>get started.</em></h2></div>
+<div>
+<img width="76" src="icon.png" alt="">
+<h2>Try Notify on <em>TestFlight.</em></h2>
+<p>Enter your email and we’ll send you an invite when a spot opens.</p>
+<form id="invite" method="post">
+<label for="email">Email address</label>
+<input id="email" type="email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" pattern=".+@.+[.].+" aria-describedby="invite-status">
+<input name="website" hidden autocomplete="off" tabindex="-1">
+<button type="submit" disabled>Request an invite</button>
+<div id="invite-status" role="status">We’ll only use your email for the Notify beta.</div>
+<noscript>Enable JavaScript to request an invite.</noscript>
+</form>
+</div>
 <ol>
-<li><h3>Download Notify on your iPhone</h3>Sign in to set up your first project. <span>Coming soon to the App Store.</span></li>
+<li><h3>Install Notify on your iPhone</h3>When your invitation arrives, open it on your iPhone and follow the steps in TestFlight.</li>
 <li><h3>Create a project in Notify</h3>Open <strong>Settings → Projects</strong> and add your app. Copy the project’s write key before you leave the setup screen. It’s shown only once.</li>
 <li><h3>Send your first event</h3>Connect your app with <a href="#sdk">NotifyKit</a> and send a test event. Look for it in Activity on your iPhone.</li>
 <li><h3>Choose your alerts</h3>In <strong>Settings → Notifications</strong>, enable notifications on this device and turn on the channels you want to hear from.</li>

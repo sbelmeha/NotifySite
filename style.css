@@ -74,7 +74,14 @@ h3{font-size:28px;letter-spacing:-.045em;line-height:1.12;color:var(--ink);margi
 #start h3{font-size:22px;color:var(--ink);margin:0 0 7px}
 #start strong{font-size:inherit;margin:0}
 #start a{color:var(--blue);text-decoration:underline}
-#start span{display:block;font-weight:500}
+#start{scroll-margin-top:24px}
+#invite{display:grid;gap:10px}
+#invite label{font-weight:600}
+#invite input{width:100%;min-width:0;border:1px solid #b9cde5;border-radius:16px;padding:14px 18px;font:inherit;color:var(--ink)}
+#invite input:focus{outline:2px solid var(--blue)}
+#invite button:disabled{cursor:default;transform:none;background:#405979}
+#invite-status{font-size:14px;color:#455775}
+#invite-status.error{color:#992024}
 #features{border:0}
 #sdk .button{display:inline-flex;margin-top:8px}
 .editor{border-radius:24px;background:var(--ink);color:white;min-width:0;padding:24px;font-size:15px}
