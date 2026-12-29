@@ -88,18 +88,14 @@
 </section>
 <section id="sdk">
 <div><h2>Connect with <em>Swift.</em></h2>
-<p>Add NotifyKit in Xcode. Configure it at launch with the write key and server URL from your project in Notify.</p>
+<p>Add NotifyKit in Xcode. For a preview on the same iPhone, configure it at launch with your project’s write key.</p>
 <p>Call <code>Notify.send</code> when someone joins a budget, finishes a workout, or publishes a project. You choose the event names.</p>
 <a class="button dark" href="https://github.com/sbelmeha/NotifyKit#readme">NotifyKit on GitHub</a></div>
 <div class="editor"><div>Swift<button id="copy">Copy</button></div>
 <pre><code id="swift"><mark>import</mark> NotifyKit
 
 <mark>init</mark>() {
-    Notify.configure(
-        <s>"YOUR_PROJECT_WRITE_KEY"</s>,
-        baseURL: URL(string:
-            <s>"https://your-server.example"</s>)!
-    )
+    Notify.configure(<s>"YOUR_PROJECT_WRITE_KEY"</s>)
 }
 
 <u>// After a member joins</u>
