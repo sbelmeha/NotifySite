@@ -1,17 +1,16 @@
 const get = id => document.getElementById(id)
-// One simulated budget, shown in the order the events happen.
 const journey = [
-  {icon:'📤', title:'Sharing attempted', name:'sharing_attempted', action:'Try sharing', story:'Someone taps Share on a budget. Sharing requires Pro.'},
-  {icon:'⭐', title:'Upgraded to Pro', name:'pro_upgraded', action:'Upgrade to Pro', story:'They upgrade to Pro to share the budget.'},
-  {icon:'✉️', title:'Budget shared', name:'budget_shared', action:'Send invite', story:'They invite someone to join the budget.'},
-  {icon:'👋', title:'Member joined', name:'budget_joined', action:'Join budget', story:'The invitee accepts and joins the budget.'}
+  {icon:'👋', title:'Onboarding started', name:'onboarding_started', action:'Start onboarding', story:'Someone starts onboarding in your app.'},
+  {icon:'✅', title:'Onboarding complete', name:'onboarding_completed', action:'Finish onboarding', story:'They finish the last step of onboarding.'},
+  {icon:'✨', title:'Feature used', name:'feature_used', action:'Use a feature', story:'They try a feature for the first time.'},
+  {icon:'🔄', title:'User returned', name:'user_returned', action:'Reopen app', story:'They come back for another session.'}
 ]
-const created = {icon:'📒', title:'Budget created'}
+const created = {icon:'🚀', title:'First launch'}
 function row({icon,title}, time) {
-  return `<div class="row"><i>${icon}</i><div><small>${time}</small><b>${title}</b>Orbit · Budget #42</div></div>`
+  return `<div class="row"><i>${icon}</i><div><small>${time}</small><b>${title}</b>Orbit</div></div>`
 }
 function notify({title}) {
-  get('alert').innerHTML = `<img src="icon.png" alt=""><div><small>now</small><b>${title}</b>Orbit · Budget #42</div>`
+  get('alert').innerHTML = `<img src="icon.png" alt=""><div><small>now</small><b>${title}</b>Orbit</div>`
 }
 function renderInbox(step) {
   const events = [created, ...journey.slice(0, step)].reverse()
@@ -112,10 +111,10 @@ compact.addEventListener('change', updateSpikeAccess)
 let step = 0
 function showStep() {
   const next = journey[step]
-  get('story').textContent = next ? next.story : 'Two people now share the same budget.'
+  get('story').textContent = next ? next.story : 'See the full sequence in Activity, with the latest event first.'
   get('snippet').textContent = next
     ? `try await Notify.send("${next.name}")`
-    : '2 members · 1 shared budget'
+    : '5 events in Activity'
   get('send').textContent = next ? next.action : 'Replay demo'
 }
 function demo(active) {
