@@ -3,120 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notify — Your app, event by event</title>
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=bf70acf">
-<script defer src="demo.js?v=a96aef8"></script>
-<script defer src="invite.js"></script>
+<title>Notify has moved</title>
+<link rel="canonical" href="https://rflx.app/notify/">
+<script>location.replace('https://rflx.app/notify/' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=https://rflx.app/notify/">
 </head>
 <body>
-<header id="top">
-<nav>
-<a class="brand" href="#top"><img src="icon.png" alt="">Notify</a>
-<div class="links"><a href="#features">Features</a><a href="#sdk">Swift SDK</a><a href="#faq">FAQ</a></div>
-<a class="button dark" href="#start">Request an invite</a>
-</nav>
-<div class="intro">
-<div id="pitch">
-<h1>Your app, <em>event by event.</em></h1>
-<p>See which features people try and what happens next.<br> Choose the moments that deserve a push on your iPhone.</p>
-<div class="actions"><button id="try"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>Try the demo</button>
-<a class="button light" href="#sdk"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>View Swift SDK</a></div>
-</div>
-<div id="demo" hidden>
-<h2>Follow app activity</h2>
-<p id="story" aria-live="polite"></p>
-<code id="snippet"></code>
-<div class="actions"><button id="send">Start onboarding</button><button class="light" id="close">Exit demo</button></div>
-</div>
-</div>
-<div class="scene" role="group" aria-label="Illustrative Notify inbox">
-<div class="phone">
-<div class="screen">
-<div class="status">9:41<i></i><svg width="66" height="14" viewBox="0 0 66 14"><path d="M0 13V9h3v4zm5 0V7h3v6zm5 0V4h3v9zm5 0V1h3v12zM22 5q9-8 18 0l-2 2q-7-6-14 0zm3 3q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3Z"/><rect x="44" y="2" width="20" height="10" rx="2" stroke="black" fill="none"/><rect x="45.5" y="3.5" width="17" height="7" rx="1"/><path d="M65 5h1v4h-1z"/></svg></div>
-<div class="activity"><span id="screen-title">Activity</span><button id="switch" aria-controls="inbox live">Live · 128</button></div>
-<div id="inbox">
-<strong>Today</strong>
-<div id="events"></div>
-</div>
-<div id="live" hidden>
-<div class="live-card">
-<b>Orbit · Active devices</b>
-<output id="active-count" aria-live="off">128</output>
-<div id="bars" role="img" aria-label="Simulated activity in Orbit over 15 minutes"></div>
-<div class="axis"><span>15 min ago</span><span>Now</span></div>
-</div>
-<p>Simulated data · Updates every 3 seconds</p>
-</div>
-</div></div>
-<div id="live-hint" aria-hidden="true">Tap<span> Live to see active devices</span>
-<svg aria-hidden="true" viewBox="0 0 84 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M81 3Q62 50 4 33m14-9L4 33l12 10"/></svg>
-</div>
-<div class="notice left" role="status" id="alert"></div>
-<button class="notice right" id="spike" aria-label="View live activity for Orbit"><img src="icon.png" alt=""><span><small>now</small><b>Activity spike</b><span id="spike-count">128</span> active devices in Orbit.</span></button>
-</div>
-</header>
-<main>
-<section id="features">
-<h2>Go from alert to <em>context.</em></h2>
-<div class="columns">
-<article><span>Activity</span><h3>What happened?</h3>Browse events from all your apps in one inbox. Open an event to see when it happened and the details your app sent.</article>
-<article><span>Channels</span><h3>Which events deserve a push?</h3>Group events into channels and choose which channels send push notifications. Everything stays in your inbox.</article>
-<article><span>Dashboard</span><h3>How is usage changing?</h3>Compare daily event counts after a release. Open Live to see how many devices are active in your app right now.</article>
-</div>
-</section>
-<section id="start">
-<div>
-<img width="76" src="icon.png" alt="">
-<h2>Try Notify on <em>TestFlight.</em></h2>
-<p>Enter your email and we’ll send you an invite when a spot opens.</p>
-<form id="invite" method="post">
-<label for="email">Email address</label>
-<input id="email" type="email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" pattern=".+@.+[.].+" aria-describedby="invite-status">
-<input name="website" hidden autocomplete="off" tabindex="-1">
-<button type="submit" disabled>Request an invite</button>
-<div id="invite-status" role="status">We’ll only use your email for the Notify beta.</div>
-<noscript>Enable JavaScript to request an invite.</noscript>
-</form>
-</div>
-<ol>
-<li><h3>Install Notify on your iPhone</h3>When your invitation arrives, open it on your iPhone and follow the steps in TestFlight.</li>
-<li><h3>Create a project in Notify</h3>Open <strong>Settings → Projects</strong> and add your app. Copy the project’s write key before you leave the setup screen. It’s shown only once.</li>
-<li><h3>Send your first event</h3>Connect your app with <a href="#sdk">NotifyKit</a> and send a test event. Look for it in Activity on your iPhone.</li>
-<li><h3>Choose your alerts</h3>In <strong>Settings → Notifications</strong>, enable notifications on this device and turn on the channels you want to hear from.</li>
-</ol>
-</section>
-<section id="sdk">
-<div><h2>Connect with <em>Swift.</em></h2>
-<p>Add NotifyKit in Xcode. For a preview on the same iPhone, configure it at launch with your project’s write key.</p>
-<p>Call <code>Notify.send</code> anywhere in your app. You choose the event name and which details to include.</p>
-<a class="button dark" href="https://github.com/sbelmeha/NotifyKit#readme">NotifyKit on GitHub</a></div>
-<div class="editor"><div>Swift<button id="copy">Copy</button></div>
-<pre><code id="swift"><mark>import</mark> NotifyKit
-
-<mark>init</mark>() {
-    Notify.configure(<s>"YOUR_PROJECT_WRITE_KEY"</s>)
-}
-
-<u>// When someone uses a feature</u>
-<mark>func</mark> featureUsed(name: String) <mark>async throws</mark> {
-    <mark>try await</mark> Notify.send(
-        <s>"feature_used"</s>,
-        title: <s>"Feature used"</s>,
-        properties: [<s>"feature"</s>: .string(name)]
-    )
-}</code></pre></div>
-</section>
-<section id="faq">
-<div><img src="wave.png" alt="" width="134"><h2>FAQ</h2></div>
-<div>
-<details><summary>How does Notify fit alongside analytics?</summary>Analytics shows trends over time. Notify lets you inspect individual events as they happen and choose which ones trigger a push.</details>
-<details><summary>Can I try Notify without an account?</summary>Yes. Choose Explore demo on the welcome screen in the iPhone app to browse sample data. The website demo also works without an account.</details>
-<details><summary>Which apps can send events?</summary>NotifyKit supports iOS 16 and macOS 13 or later with Swift 5.9 or newer. Each project has its own write key.</details>
-<details><summary>Do I get a push for every event?</summary>Alerts start off. Enable notifications on your device and choose which channels can send pushes. Daily summaries and activity spikes have separate controls.</details>
-<details><summary>How does Live work?</summary>Enable Live Users in your sender app to count active installations. Tap Live in Notify to see the last 15 minutes for one project or all your apps.</details>
-</div>
-</section>
-</main>
-<footer><a class="brand" href="#top"><img src="icon.png" alt="">Notify</a><a href="#features">Features</a><a href="#sdk">Swift SDK</a><a href="#faq">FAQ</a></footer>
-</body></html>
+<p>Notify has moved to <a href="https://rflx.app/notify/">rflx.app/notify</a>.</p>
+</body>
+</html>
